@@ -1,0 +1,55 @@
+{% extends "games/base.html" %}
+
+{% block title %}{{ game.title }} · Catálogo Gamer{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'games:index' %}">← Voltar para o catálogo</a>
+
+<section class="detail">
+    <div class="detail-cover">
+        {% if game.cover_url %}
+            <img src="{{ game.cover_url }}" alt="Capa de {{ game.title }}">
+        {% else %}
+            <div class="cover-placeholder large">NO COVER</div>
+        {% endif %}
+    </div>
+
+    <div class="detail-main">
+        <span class="status status-{{ game.status|lower }}">{{ game.get_status_display }}</span>
+        <h1>{{ game.title }}</h1>
+        <p class="developer">{{ game.developer }}</p>
+
+        <div class="facts">
+            <div><span>Lançamento</span><strong>{{ game.release_date|date:"d/m/Y" }}</strong></div>
+            <div><span>Gêneros</span><strong>{{ game.genres }}</strong></div>
+            <div><span>Plataformas</span><strong>{{ game.release_platforms }}</strong></div>
+            <div><span>Aquisição</span><strong>{{ game.get_ownership_format_display }}</strong></div>
+            {% if game.owned_platform %}
+            <div><span>Minha plataforma</span><strong>{{ game.get_owned_platform_display }}</strong></div>
+            {% endif %}
+            {% if game.global_rating %}
+            <div><span>Nota global</span><strong>{{ game.global_rating }}/100</strong></div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if game.review %}
+<section class="review-panel">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">MINHA EXPERIÊNCIA</p>
+            <h2>Análise</h2>
+        </div>
+        <div class="personal-rating">{{ game.review.rating }}/5</div>
+    </div>
+
+    <div class="review-facts">
+        <span>Concluído em {{ game.review.finished_date|date:"d/m/Y" }}</span>
+        <span>Tempo: {{ game.review.formatted_time }}</span>
+    </div>
+
+    <p class="review-text">{{ game.review.review_text }}</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "games/base.html" %}
+
+{% block title %}Catálogo Gamer{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">MINHA COLEÇÃO</p>
+        <h1>Meu <span>Catálogo Gamer</span></h1>
+        <p class="hero-copy">Uma visão organizada dos jogos que você quer jogar, está jogando ou já zerou.</p>
+    </div>
+    <a class="primary-button" href="/admin/games/game/add/">+ Adicionar jogo</a>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <span>Total</span>
+        <strong>{{ total_games }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Jogando</span>
+        <strong>{{ playing_games }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Zerados</span>
+        <strong>{{ completed_games }}</strong>
+    </div>
+    <div class="stat-card">
+        <span>Na coleção</span>
+        <strong>{{ owned_games }}</strong>
+    </div>
+</section>
+
+<section class="section-heading">
+    <div>
+        <p class="eyebrow">BIBLIOTECA</p>
+        <h2>Seus jogos</h2>
+    </div>
+</section>
+
+{% if games %}
+<div class="game-grid">
+    {% for game in games %}
+    <a class="game-card" href="{% url 'games:detail' game.pk %}">
+        <div class="cover">
+            {% if game.cover_url %}
+                <img src="{{ game.cover_url }}" alt="Capa de {{ game.title }}">
+            {% else %}
+                <div class="cover-placeholder">NO COVER</div>
+            {% endif %}
+            <span class="status status-{{ game.status|lower }}">{{ game.get_status_display }}</span>
+        </div>
+        <div class="game-info">
+            <h3>{{ game.title }}</h3>
+            <p>{{ game.developer }}</p>
+            <div class="game-meta">
+                <span>{{ game.release_date|date:"Y" }}</span>
+                <span>{{ game.genres }}</span>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+    <div class="empty-icon">+</div>
+    <h2>Sua biblioteca está vazia</h2>
+    <p>Adicione seu primeiro jogo pelo painel administrativo.</p>
+    <a class="primary-button" href="/admin/games/game/add/">Adicionar primeiro jogo</a>
+</div>
+{% endif %}
+{% endblock %}

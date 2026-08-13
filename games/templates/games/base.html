@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Catálogo Gamer{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'games/site.css' %}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="{% url 'games:index' %}">
+        <span class="brand-mark">▣</span>
+        <span>CATÁLOGO<span class="brand-accent">GAMER</span></span>
+    </a>
+    <a class="admin-link" href="/admin/">Painel administrativo →</a>
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <span>Catálogo Gamer</span>
+    <span>Django · SQLite · Vanilla JS</span>
+</footer>
+</body>
+</html>
